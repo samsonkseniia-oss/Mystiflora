@@ -28,14 +28,24 @@ function update() {
 }
 
 function draw() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    // Лепестки
+    ctx.fillStyle = "white";
 
-    ctx.fillStyle = "#7eef6d";
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    for (let i = 0; i < 5; i++) {
+        const angle = (Math.PI * 2 / 5) * i;
 
-    ctx.fillStyle = "blue";
+        const px = player.x + Math.cos(angle) * 25;
+        const py = player.y + Math.sin(angle) * 25;
+
+        ctx.beginPath();
+        ctx.arc(px, py, 12, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    // Центр цветка
+    ctx.fillStyle = "yellow";
     ctx.beginPath();
-    ctx.arc(player.x, player.y, 20, 0, Math.PI * 2);
+    ctx.arc(player.x, player.y, 15, 0, Math.PI * 2);
     ctx.fill();
 }
 
